@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionManager.Views.EditItemPage"
+             Title="Edycja elementu">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <Label Text="Edytuj element kolekcji"
+               FontSize="20"
+               FontAttributes="Bold"/>
+
+        <Label Text="Nazwa"/>
+        <Entry x:Name="NameEntry"/>
+
+        <Label Text="Opis"/>
+        <Entry x:Name="DescriptionEntry"/>
+
+        <Button Text="Zapisz zmiany"
+                Clicked="SaveClicked"
+                Margin="0,8,0,0"/>
+
+        <Button Text="Usuń element"
+                Clicked="DeleteClicked"
+                BackgroundColor="IndianRed"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

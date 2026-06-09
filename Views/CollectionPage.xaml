@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionManager.Views.CollectionPage"
+             Title="Kolekcja">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <Label x:Name="CollectionName"
+               FontSize="22"
+               FontAttributes="Bold"/>
+
+        <Label x:Name="CollectionType"
+               FontSize="14"
+               TextColor="Gray"/>
+
+        <Grid ColumnDefinitions="*,*"
+              Padding="8,4"
+              BackgroundColor="LightGray">
+            <Label Text="Nazwa" FontAttributes="Bold"/>
+            <Label Grid.Column="1" Text="Opis" FontAttributes="Bold"/>
+        </Grid>
+
+        <CollectionView x:Name="ItemsView"
+                        SelectionMode="Single"
+                        SelectionChanged="ItemSelected">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,*"
+                          Padding="8,6"
+                          ColumnSpacing="8">
+                        <Label Text="{Binding Name}" LineBreakMode="WordWrap"/>
+                        <Label Grid.Column="1"
+                               Text="{Binding Description}"
+                               LineBreakMode="WordWrap"
+                               TextColor="Gray"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Button Text="Dodaj element"
+                Clicked="AddItemClicked"
+                Margin="0,8,0,0"/>
+
+        <Button Text="Usuń kolekcję"
+                Clicked="DeleteCollectionClicked"
+                BackgroundColor="IndianRed"
+                Margin="0,4,0,0"/>
+
+        <Button Text="Wróć do listy kolekcji"
+                Clicked="BackToListClicked"
+                BackgroundColor="Gray"
+                Margin="0,4,0,0"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

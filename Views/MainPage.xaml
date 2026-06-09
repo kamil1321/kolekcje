@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionManager.Views.MainPage"
+             Title="Moje kolekcje">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <Label Text="System zarządzania kolekcjonerstwem"
+               FontSize="22"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+        <Label Text="Wybierz kolekcję lub dodaj nową"
+               FontSize="14"
+               HorizontalOptions="Center"
+               TextColor="Gray"/>
+
+        <CollectionView x:Name="CollectionList"
+                        SelectionMode="Single"
+                        SelectionChanged="CollectionSelected">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,4" Padding="12" BorderColor="LightGray">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                            <Label Text="{Binding Name}"
+                                   FontAttributes="Bold"
+                                   FontSize="16"/>
+                            <Label Grid.Row="1"
+                                   Text="{Binding Type}"
+                                   TextColor="Gray"/>
+                            <Label Grid.Column="1"
+                                   Grid.RowSpan="2"
+                                   Text="{Binding Items.Count, StringFormat='{0} elem.'}"
+                                   VerticalOptions="Center"
+                                   TextColor="Gray"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Button Text="Dodaj kolekcję"
+                Clicked="AddCollectionClicked"
+                Margin="0,8,0,0"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>
